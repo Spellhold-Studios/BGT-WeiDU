@@ -1,0 +1,55 @@
+// Until she has pleaded, she can't be killed (as BGT does for Tazok until he surrenders)
+IF
+  GlobalLT("TenyaHit","GLOBAL",2)
+  !HasItem("TAZOKHP1",Myself)
+THEN
+  RESPONSE #100
+    CreateItem("TAZOKHP1",0,0,0)
+    FillSlot(SLOT_AMULET)
+    Continue()
+END
+
+// Plea refused, or she is attacked later: she can be killed again
+IF
+  Global("TenyaHit","GLOBAL",2)
+  !Allegiance(Myself,NEUTRAL)
+  HasItem("TAZOKHP1",Myself)
+THEN
+  RESPONSE #100
+    DestroyItem("TAZOKHP1")
+    Continue()
+END
+
+// Plea accepted and the grace period is over: remove the protection
+IF
+  Global("TenyaHit","GLOBAL",2)
+  Global("PJTenyaCalm","LOCALS",1)
+  GlobalTimerExpired("PJTenyaCalmT","LOCALS")
+  HasItem("TAZOKHP1",Myself)
+THEN
+  RESPONSE #100
+    DestroyItem("TAZOKHP1")
+    Continue()
+END
+
+// Once her plea is accepted: forget earlier hits and start a short grace period
+IF
+  Global("TenyaHit","GLOBAL",2)
+  Allegiance(Myself,NEUTRAL)
+  Global("PJTenyaCalm","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("PJTenyaCalm","LOCALS",1)
+    SetGlobalTimer("PJTenyaCalmT","LOCALS",3)
+END
+
+// Ignore party hits during the grace period, before WTASIGHT.BCS can run Enemy()
+IF
+  Global("TenyaHit","GLOBAL",2)
+  Allegiance(Myself,NEUTRAL)
+  GlobalTimerNotExpired("PJTenyaCalmT","LOCALS")
+  AttackedBy([GOODCUTOFF],DEFAULT)
+THEN
+  RESPONSE #100
+    NoAction()
+END
