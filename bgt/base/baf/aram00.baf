@@ -429,20 +429,11 @@ END
 
 IF
   InParty("Jaheira")
-  CheckStat("Jaheira",14,DEX)
-  Global("MeetOldenFriends","GLOBAL",2)
-THEN
-  RESPONSE #100
-    ApplySpellRES("BGDEX17","Jaheira")
-    Continue()
-END
-
-IF
-  InParty("Jaheira")
   Global("A6JaheiraPurgeGAM","ARAM00",0)
   Global("MeetOldenFriends","GLOBAL",2)
 THEN
   RESPONSE #100
+    ApplySpellRES("BGDEX17","Jaheira") // +3 DEX
     ActionOverride("Jaheira",LeaveParty())
     ActionOverride("Jaheira",ChangeAIScript("",DEFAULT))
     SetGlobal("JaheiraPartyBG1","GLOBAL",1)
@@ -535,30 +526,12 @@ END
 
 IF
   InParty("Minsc")
-  CheckStat("Minsc",15,DEX)
-  Global("MeetOldenFriends","GLOBAL",3)
-THEN
-  RESPONSE #100
-    ApplySpellRES("BGDEX16","Minsc")
-    Continue()
-END
-
-IF
-  InParty("Minsc")
-  CheckStat("Minsc",15,CON)
-  Global("MeetOldenFriends","GLOBAL",3)
-THEN
-  RESPONSE #100
-    ApplySpellRES("BGCON16","Minsc")
-    Continue()
-END
-
-IF
-  InParty("Minsc")
   Global("A6MinscPurgeGAM","ARAM00",0)
   Global("MeetOldenFriends","GLOBAL",3)
 THEN
   RESPONSE #100
+    ApplySpellRES("BGDEX16","Minsc") // +1 DEX
+    ApplySpellRES("BGCON16","Minsc") // +1 CON
     ActionOverride("Minsc",LeaveParty())
     ActionOverride("Minsc",ChangeAIScript("",DEFAULT))
     SetGlobal("MinscPartyBG1","GLOBAL",1)
@@ -651,30 +624,12 @@ END
 
 IF
   InParty("Viconia")
-  CheckStat("Viconia",15,WIS)
-  Global("MeetOldenFriends","GLOBAL",4)
-THEN
-  RESPONSE #100
-    ApplySpellRES("BGWIS18","Viconia")
-    Continue()
-END
-
-IF
-  InParty("Viconia")
-  CheckStat("Viconia",50,RESISTMAGIC)
-  Global("MeetOldenFriends","GLOBAL",4)
-THEN
-  RESPONSE #100
-    ApplySpellRES("BGMAG65","Viconia")
-    Continue()
-END
-
-IF
-  InParty("Viconia")
   Global("A6ViconiaPurgeGAM","ARAM00",0)
   Global("MeetOldenFriends","GLOBAL",4)
 THEN
   RESPONSE #100
+    ApplySpellRES("BGWIS18","Viconia") // +3 WIS
+    ApplySpellRES("BGMAG65","Viconia") // +15% magic resistance
     ActionOverride("Viconia",LeaveParty())
     ActionOverride("Viconia",ChangeAIScript("",DEFAULT))
     SetGlobal("ViconiaPartyBG1","GLOBAL",1)
@@ -767,30 +722,12 @@ END
 
 IF
   InParty("Edwin")
-  CheckStat("Edwin",9,STR)
-  Global("MeetOldenFriends","GLOBAL",5)
-THEN
-  RESPONSE #100
-    ApplySpellRES("BGSTR10","Edwin")
-    Continue()
-END
-
-IF
-  InParty("Edwin")
-  CheckStat("Edwin",9,WIS)
-  Global("MeetOldenFriends","GLOBAL",5)
-THEN
-  RESPONSE #100
-    ApplySpellRES("BGWIS10","Edwin")
-    Continue()
-END
-
-IF
-  InParty("Edwin")
   Global("A6EdwinPurgeGAM","ARAM00",0)
   Global("MeetOldenFriends","GLOBAL",5)
 THEN
   RESPONSE #100
+    ApplySpellRES("BGSTR10","Edwin") // +1 STR
+    ApplySpellRES("BGWIS10","Edwin") // +1 WIS
     ActionOverride("Edwin",LeaveParty())
     ActionOverride("Edwin",ChangeAIScript("",DEFAULT))
     SetGlobal("EdwinPartyBG1","GLOBAL",1)
