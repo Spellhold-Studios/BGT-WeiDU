@@ -8522,6 +8522,7 @@ COPY ~override/flam6.cre~ ~override/bgflam62.cre~
 COMPILE ~bgt/fixpack/bgact06.baf~
 
 COPY ~bgt/fixpack/tazokhp1.itm~ ~override/tazokhp1.itm~
+EXTEND_TOP ~tenya.bcs~ ~bgt/fixpack/atenya.baf~ // keep Tenya alive and neutral if spells hit her after her plea
 COPY_EXISTING ~teven.bcs~ ~override/teven.bcs~
               ~raiken.bcs~ ~override/raiken.bcs~
   DECOMPILE_BCS_TO_BAF

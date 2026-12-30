@@ -772,6 +772,7 @@ MOVE ~override/davaeorn.bcs~ ~bgt/biff/bg1bcs/davaeorn.bcs~
      ~override/shartel2.bcs~ ~bgt/biff/bg1bcs/shartel2.bcs~
      ~override/ship.bcs~ ~bgt/biff/bg1bcs/ship.bcs~
      ~override/shoal.bcs~ ~bgt/biff/bg1bcs/shoal.bcs~
+     ~override/tenya.bcs~ ~bgt/biff/bg1bcs/tenya.bcs~
      ~override/tersus.bcs~ ~bgt/biff/bg1bcs/tersus.bcs~
      ~override/tethtorl.bcs~ ~bgt/biff/bg1bcs/tethtorl.bcs~
      ~override/teven.bcs~ ~bgt/biff/bg1bcs/teven.bcs~
